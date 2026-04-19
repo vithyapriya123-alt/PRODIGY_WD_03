@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Tic Tac Toe</title>
+
+<style>
+
+body{
+font-family: Arial;
+text-align:center;
+background:#f2f2f2;
+}
+
+h1{
+margin-top:40px;
+}
+
+.board{
+display:grid;
+grid-template-columns: repeat(3,100px);
+grid-gap:5px;
+justify-content:center;
+margin-top:30px;
+}
+
+.cell{
+width:100px;
+height:100px;
+background:white;
+font-size:40px;
+display:flex;
+align-items:center;
+justify-content:center;
+cursor:pointer;
+border:2px solid black;
+}
+
+button{
+margin-top:20px;
+padding:10px 20px;
+font-size:16px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<h1>Tic Tac Toe</h1>
+
+<div class="board" id="board">
+<div class="cell" onclick="play(this,0)"></div>
+<div class="cell" onclick="play(this,1)"></div>
+<div class="cell" onclick="play(this,2)"></div>
+<div class="cell" onclick="play(this,3)"></div>
+<div class="cell" onclick="play(this,4)"></div>
+<div class="cell" onclick="play(this,5)"></div>
+<div class="cell" onclick="play(this,6)"></div>
+<div class="cell" onclick="play(this,7)"></div>
+<div class="cell" onclick="play(this,8)"></div>
+</div>
+
+<h2 id="status">Player X Turn</h2>
+
+<button onclick="resetGame()">Reset Game</button>
+
+<script>
+
+let board = ["","","","","","","","",""];
+let player = "X";
+
+function play(cell,index){
+
+if(board[index] == ""){
+
+board[index] = player;
+cell.innerText = player;
+
+if(checkWinner()){
+document.getElementById("status").innerText = player + " Wins!";
+return;
+}
+
+player = player === "X" ? "O" : "X";
+
+document.getElementById("status").innerText = "Player " + player + " Turn";
+
+}
+
+}
+
+function checkWinner(){
+
+const winPatterns = [
+[0,1,2],
+[3,4,5],
+[6,7,8],
+[0,3,6],
+[1,4,7],
+[2,5,8],
+[0,4,8],
+[2,4,6]
+];
+
+for(let pattern of winPatterns){
+
+let a = pattern[0];
+let b = pattern[1];
+let c = pattern[2];
+
+if(board[a] && board[a] === board[b] && board[a] === board[c]){
+return true;
+}
+
+}
+
+return false;
+
+}
+
+function resetGame(){
+
+board = ["","","","","","","","",""];
+player = "X";
+
+document.querySelectorAll(".cell").forEach(cell => cell.innerText="");
+
+document.getElementById("status").innerText = "Player X Turn";
+
+}
+
+</script>
+
+</body>
+</html>
